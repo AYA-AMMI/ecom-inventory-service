@@ -12,8 +12,8 @@ public class InventoryService {
     @Autowired
     InventoryRepository repository;
 
-    public Inventory checkStock(Long productId) {
-        Optional<Inventory> inventory = repository.findById(productId);
+    public Inventory checkStock(String skuCode) {
+        Optional<Inventory> inventory = repository.findById(skuCode);
         return inventory.get();
     }
 
@@ -26,8 +26,8 @@ public class InventoryService {
         repository.save(inventory);
         return "Product updated";
     }
-    public String deleteProduct(Long productId){
-        repository.deleteById(productId);
+    public String deleteProduct(String skuCode){
+        repository.deleteById(skuCode);
         return "Product Deleted";
     }
 }

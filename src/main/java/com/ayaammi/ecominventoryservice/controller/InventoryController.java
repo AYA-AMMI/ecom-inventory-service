@@ -15,9 +15,9 @@ public class InventoryController {
         this.inventoryService = inventoryService;
     }
 
-    @GetMapping("/{productId}")
-    public Inventory checkInventory(@PathVariable Long productId){
-        return inventoryService.checkStock(productId);
+    @GetMapping("/{skuCode}")
+    public Inventory checkInventory(@PathVariable String skuCode){
+        return inventoryService.checkStock(skuCode);
     }
 
     @PostMapping
@@ -30,8 +30,8 @@ public class InventoryController {
         return inventoryService.updateProduct(inventory);
     }
 
-    @DeleteMapping("/{productId}")
-    public String deleteProduct(@PathVariable Long productId){
-        return inventoryService.deleteProduct(productId);
+    @DeleteMapping("/{skuCode}")
+    public String deleteProduct(@PathVariable String skuCode){
+        return inventoryService.deleteProduct(skuCode);
     }
 }
