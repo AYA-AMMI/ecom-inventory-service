@@ -30,12 +30,12 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/inventory", "/inventory/**").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/inventory").hasAnyRole("user", "admin")
-                        .requestMatchers(HttpMethod.PUT, "/inventory/**").hasAnyRole("user", "admin")
-                        .requestMatchers(HttpMethod.DELETE, "/inventory/**").hasRole("admin")
-                        .anyRequest().authenticated()
-                )
+        .requestMatchers(HttpMethod.GET, "/inventory", "/inventory/**").authenticated()
+        .requestMatchers(HttpMethod.POST, "/inventory").hasRole("admin")
+        .requestMatchers(HttpMethod.PUT, "/inventory/**").hasRole("admin")
+        .requestMatchers(HttpMethod.DELETE, "/inventory/**").hasRole("admin")
+        .anyRequest().authenticated()
+)
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
                 )
